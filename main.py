@@ -32,6 +32,7 @@ def main() -> None:
     app.add_handler(CommandHandler("goal", handlers.handle_goal))
     app.add_handler(CommandHandler("gym_status", handlers.handle_gym_status))
     app.add_handler(CommandHandler("cancel_gym", handlers.handle_cancel_gym))
+    app.add_handler(CommandHandler("crm", handlers.handle_crm))
     app.add_handler(MessageHandler(filters.PHOTO, handlers.handle_photo))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handlers.handle_message))
 

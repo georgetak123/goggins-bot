@@ -2,7 +2,7 @@ import logging
 from datetime import date
 from telegram import Update
 from telegram.ext import ContextTypes
-from bot import db, conversation, analytics, gym_mode, vision
+from bot import db, conversation, analytics, gym_mode, vision, crm
 from bot.parser import (
     ParsedMessage,
     LogSupplementAction, LogWaterAction, LogFoodAction,
@@ -432,3 +432,26 @@ async def handle_cancel_gym(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         db.end_gym_session(session_id, 0)
     db.update_bot_state(current_mode="idle", active_session_id=None)
     await _reply(update, "session cancelled.")
+
+
+async def handle_crm(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not _is_authorized(update):
+        return
+    args = context.args or []
+    text = " ".join(args).strip()
+    if not text:
+        await _reply(
+            update,
+            "crm ready. try:\n"
+            "/crm add John Smith, recruiter at CBRE, found on LinkedIn\n"
+            "/crm pipeline\n"
+            "/crm followups\n"
+            "/crm send email to john@cbre.com, John Smith at CBRE",
+        )
+        return
+    try:
+        response = await crm.handle_crm_message(text)
+    except Exception as e:
+        logger.error(f"handle_crm error: {e}")
+        response = f"crm error: {e}"
+    await _reply(update, response)
