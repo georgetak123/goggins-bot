@@ -102,6 +102,26 @@ def build_context_string(today: date, full: bool = False) -> str:
         f"STREAK: {streak} consecutive days (vitamins + creatine both logged)",
     ])
 
+    seven_days_ago = today - timedelta(days=6)
+    week_logs = db.get_daily_logs(seven_days_ago, today)
+    week_log_map = {l["date"]: l for l in week_logs}
+    pattern_parts = []
+    for i in range(7):
+        d = str(seven_days_ago + timedelta(days=i))
+        wl = week_log_map.get(d) or {}
+        pattern_parts.append("✓" if (wl.get("vitamins") and wl.get("creatine")) else "✗")
+    consecutive_misses = 0
+    for i in range(1, 8):
+        d = str(today - timedelta(days=i))
+        wl = week_log_map.get(d) or {}
+        if wl.get("vitamins") and wl.get("creatine"):
+            break
+        consecutive_misses += 1
+    lines.extend([
+        f"LAST 7 DAYS (oldest→today): {' '.join(pattern_parts)}",
+        f"CONSECUTIVE MISSES (days before today): {consecutive_misses}",
+    ])
+
     if full:
         last7 = analytics.last_n_days_summary(7)
         pattern = analytics.last_7_day_pattern()
