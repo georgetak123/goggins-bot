@@ -185,17 +185,30 @@ async def generate_reply(
         return "logged."
 
 
+_SCHEDULED_TOKEN_LIMITS: dict[str, int] = {
+    "PERSONA_MORNING": config.MAX_TOKENS_MORNING,
+    "PERSONA_MIDDAY": config.MAX_TOKENS_MIDDAY,
+    "PERSONA_AFTERNOON": config.MAX_TOKENS_AFTERNOON,
+    "PERSONA_EVENING": config.MAX_TOKENS_EVENING,
+    "PERSONA_WEEKLY_START": config.MAX_TOKENS_WEEKLY_START,
+    "PERSONA_WEEKLY_RECAP": config.MAX_TOKENS_WEEKLY_RECAP,
+    "PERSONA_MONTHLY_START": config.MAX_TOKENS_MONTHLY_START,
+    "PERSONA_MONTHLY_RECAP": config.MAX_TOKENS_MONTHLY_RECAP,
+}
+
+
 async def generate_scheduled_message(persona_type: str, extra_data: str = "") -> str:
     context = build_context_string(date.today(), full=True)
     persona = getattr(persona_module, persona_type, persona_module.PERSONA_MORNING)
     if extra_data:
         context = f"{context}\n\nEXTRA DATA:\n{extra_data}"
     system = f"{persona}\n\nUSER CONTEXT:\n{context}"
+    max_tokens = _SCHEDULED_TOKEN_LIMITS.get(persona_type, config.MAX_TOKENS_MORNING)
     try:
         return await call_claude(
             system=system,
             user_content="Generate the scheduled message now.",
-            max_tokens=config.MAX_TOKENS_SCHEDULED,
+            max_tokens=max_tokens,
         )
     except Exception:
         streak = analytics.current_streak()

@@ -11,14 +11,21 @@ ANTHROPIC_API_KEY: str = os.environ["ANTHROPIC_API_KEY"]
 TIMEZONE: str = os.environ.get("TIMEZONE", "America/New_York")
 USER_NAME: str = os.environ.get("USER_NAME", "George")
 
-MODEL_CONVERSATION: str = "claude-sonnet-4-5"
-MODEL_VISION: str = "claude-sonnet-4-5"
-MODEL_PARSER: str = "claude-sonnet-4-5"
+MODEL_CONVERSATION: str = "claude-sonnet-4-6"
+MODEL_VISION: str = "claude-sonnet-4-6"
+MODEL_PARSER: str = "claude-sonnet-4-6"
 
-MAX_TOKENS_LOG_ACK: int = 120
+MAX_TOKENS_LOG_ACK: int = 180
 MAX_TOKENS_GYM_ACK: int = 80
 MAX_TOKENS_PR: int = 100
-MAX_TOKENS_SCHEDULED: int = 450
+MAX_TOKENS_MORNING: int = 450
+MAX_TOKENS_MIDDAY: int = 300
+MAX_TOKENS_AFTERNOON: int = 300
+MAX_TOKENS_EVENING: int = 700
+MAX_TOKENS_WEEKLY_START: int = 500
+MAX_TOKENS_WEEKLY_RECAP: int = 1000
+MAX_TOKENS_MONTHLY_START: int = 500
+MAX_TOKENS_MONTHLY_RECAP: int = 1200
 MAX_TOKENS_STATUS: int = 700
 MAX_TOKENS_PARSER: int = 1200
 MAX_TOKENS_VISION: int = 400

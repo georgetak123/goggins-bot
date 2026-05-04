@@ -246,6 +246,7 @@ async def process_and_reply(parsed: ParsedMessage, original_text: str) -> str:
         persona_type="PERSONA_LOG_ACK",
         user_message=original_text,
         max_tokens=config.MAX_TOKENS_LOG_ACK,
+        full_context=True,
     )
 
 
